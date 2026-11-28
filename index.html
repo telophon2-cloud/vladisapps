@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VladisApps | Official Website</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger-color: #f43f5e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            background: linear-gradient(45deg, var(--text-main), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .slogan {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* Apps Grid Layout */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .app-card {
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .app-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .app-card h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .app-badge {
+            display: inline-block;
+            font-size: 11px;
+            background-color: #334155;
+            color: var(--accent-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-notice {
+            display: block;
+            margin-top: 8px;
+            color: var(--danger-color);
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .app-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-disabled {
+            background-color: #334155 !important;
+            color: var(--text-muted) !important;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Support Box */
+        .support-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px dashed var(--accent-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .support-box p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .btn-alt {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-alt:hover {
+            background-color: var(--accent-color);
+            color: #0f172a;
+        }
+
+        /* About Text */
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text-main);
+            font-size: 18px;
+            letter-spacing: 0.2px;
+        }
+
+        footer {
+            border-top: 1px solid #334155;
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+<style>
+:root{--bg-color:#090e19;--card-bg:#141e30;--accent-color:#9bafff;--accent-hover:#c0cdff;--text-muted:#b0bdd1}
+body{background:radial-gradient(ellipse at 15% 0%,#26365a 0%,transparent 45%),#090e19}
+header{background:#0b1222e8}.section{padding:70px 0}.card,.app-card{border:1px solid #34435e;border-radius:20px;box-shadow:0 15px 40px #0003}.btn{border-radius:12px;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}
+.pvz-feature{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;border:1px solid #506c53;border-radius:24px;background:linear-gradient(120deg,#213d30,#142333);margin:30px auto}.pvz-feature h2{font-size:clamp(26px,4vw,40px);color:#e2f8c9}.pvz-feature p{color:#c2d4c4;margin:8px 0}.pvz-feature .btn{background:#b9ed83;color:#142513;white-space:nowrap;font-weight:700;padding:14px 24px;text-decoration:none}@media(max-width:600px){.pvz-feature{align-items:stretch;flex-direction:column}.pvz-feature .btn{text-align:center}}
+</style></head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-bar">
+            <div class="logo-block">
+                <a href="#" class="logo">VladisApps</a>
+                <span class="slogan">We will make the world simpler!</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#download">Download</a></li>
+                <li><a href="#support">Support Us</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container">
+            <h1>Convenient Applications. Nothing Extra.</h1>
+            <p>Simple, fast, and lightweight utilities and games built for ultimate usability and lightweight performance.</p>
+            <a href="#download" class="btn" style="display: inline-block; padding: 12px 35px;">Browse Projects</a>
+        </div>
+    </section>
+    <!-- Downloads Section -->
+    <section class="section" id="download">
+        <div class="container">
+            <h2 class="section-title">Our Projects</h2>
+            <div class="apps-grid">
+                
+                <!-- TOSN (The Open Source Notepad) -->
+                <div class="app-card" style="border-color: var(--accent-color);">
+                    <div>
+                        <div class="app-icon">📝</div>
+                        <h3>TOSN Notepad</h3>
+                        <span class="app-badge">Linux</span>
+                        <p>Advanced text editor featuring a sleek Vim-style interface. Supports the custom .tosn file format, custom configuration handling, and seamless drop-down saving menus.</p>
+                    </div>
+                    <a href="https://github.com/telophon2-cloud/TOSN" class="btn">Download</a>
+                </div>
+
+                <!-- VideoLite-Player REC -->
+                <div class="app-card" style="border-color: var(--danger-color);">
+                    <div>
+                        <div class="app-icon">⏺️</div>
+                        <h3>VideoLiteREC</h3>
+                        <span class="app-badge" style="background-color: var(--danger-color); color: #fff;">Linux</span>
+                        <p>A specialized version of the media player equipped with built-in screen recording capabilities. Features rapid hotkey controls, custom about window layouts, and solid compatibility architectures across all Linux distributions.</p>
+                    </div>
+                    <a href="https://github.com/telophon2-cloud/VideoLiteREC" class="btn" style="background-color: var(--danger-color); color: white;">Download</a>
+                </div>
+
+                <!-- VideoLite-Player Standard -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🎬</div>
+                        <h3>VideoLite-Player</h3>
+                        <span class="app-badge">Linux</span>
+                        <p>Lightweight, remarkably fast, and minimal media player engine. Focused purely on high-fidelity video reproduction without being overloaded by useless background features.</p>
+                    </div>
+                    <a href="https://github.com/telophon2-cloud/VideoLite-Player" class="btn">Download</a>
+                </div>
+
+                <!-- GonlyUP -->
+                <div class="app-card">
+                    <div>
+                        <div class="app-icon">🧗‍♂️</div>
+                        <h3>GonlyUP</h3>
+                        <span class="app-badge">JS/Godot</span>
+                        <p>Addictive performance-based "Only Up" arcade experience built natively for your PC. Put your mechanical skills to the test and navigate up complex physics pathways to grab the peak layout.</p>
+                    </div>
+                    <a href="#" class="btn btn-disabled">Not Working</a>
+                </div>
+
+                <!-- PiChat Messenger -->
+                <div class="app-card" style="opacity: 0.85;">
+                    <div>
+                        <div class="app-icon">💬</div>
+                        <h3>PiChat Messenger</h3>
+                        <span class="app-badge">Android</span>
+                        <span class="status-notice">⚠️ This Service is not working</span>
+                        <p style="margin-top: 10px;">Straightforward community instant messenger with group conversation options. Designed for private communications away from standard tracking algorithms.</p>
+                    </div>
+                    <a href="#" class="btn btn-disabled">Service Offline</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="container" aria-label="Plants vs. Zombies"><div class="pvz-feature"><div><div style="font-size:32px">🌻 🧟</div><h2>Plants vs. Zombies</h2><p>Защити свой сад от нашествия зомби. Запускай игру прямо в браузере.</p><small>Неофициальный порт. Оригинальная игра — PopCap Games / EA.</small></div><a class="btn" href="pvz/">Играть в PvZ</a></div></section><!-- Support Section -->
+    <section class="section" id="support">
+        <div class="container">
+            <div class="support-box">
+                <h2 style="margin-bottom: 15px;">Support VladisApps</h2>
+                <p>All software is developed entirely independently. If you find these custom tools useful, consider supporting our path to help fuel further upgrades and ensure the survival of free software updates!</p>
+                <a href="https://www.donationalerts.com/r/vladisapps" class="btn btn-alt" style="display: inline-block; padding: 12px 35px;">Support Project ☕</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-text">
+                <p>We are a young software development studio specialized in creating apps for Linux, but in the future, we are planning to build and release our software for Windows as well.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 VladisApps. All rights reserved. Powered by telophon2-cloud open-source repositories.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
